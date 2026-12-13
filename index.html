@@ -9,13 +9,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Figtree:wght@400;500;600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
 /* Layout: rak buku (grid sampul) <-> pembaca satu layar berhalaman, panel geser dari bawah */
-:root{--bg:#ebeae5;--panel:#f7f6f2;--fg:#2a2a27;--muted:#5f5e5a;--line:#c9c8c1;--accent:#222222;--on-accent:#fff;--mark:#cbcac2;
+:root{color-scheme:only light;--bg:#dcddd8;--panel:#e7e8e3;--fg:#1d1d1c;--muted:#4f504c;--line:#b4b5af;--accent:#1d1d1c;--on-accent:#e7e8e3;--mark:#b9bab4;
 --ui:'Figtree',system-ui,sans-serif;--read:'Literata',Georgia,serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--panel:#1d1d1d;--fg:#c2c2bc;--muted:#8c8c87;--line:#343432;--accent:#dcdcd6;--on-accent:#111;--mark:#4a4a44;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#121212;--panel:#1d1d1d;--fg:#c2c2bc;--muted:#8c8c87;--line:#343432;--accent:#dcdcd6;--on-accent:#111;--mark:#4a4a44;color-scheme:dark}
-:root[data-paper="terang"]{--bg:#ebeae5;--panel:#f7f6f2;--fg:#2a2a27;--muted:#5f5e5a;--line:#c9c8c1;--accent:#222222;--on-accent:#fff;--mark:#cbcac2;color-scheme:light}
-:root[data-paper="sepia"]{--bg:#efe3c8;--panel:#f6ecd6;--fg:#423521;--muted:#7d6c4e;--line:#d8c8a3;--accent:#7a4f12;--on-accent:#fff;--mark:#f2c94c80;color-scheme:light}
-:root[data-paper="gelap"]{--bg:#121212;--panel:#1d1d1d;--fg:#c2c2bc;--muted:#8c8c87;--line:#343432;--accent:#dcdcd6;--on-accent:#111;--mark:#4a4a44;color-scheme:dark}
+:root[data-paper="terang"]{--bg:#dcddd8;--panel:#e7e8e3;--fg:#1d1d1c;--muted:#4f504c;--line:#b4b5af;--accent:#1d1d1c;--on-accent:#e7e8e3;--mark:#b9bab4;color-scheme:light}
+:root[data-paper="sepia"]{--bg:#fbf0d9;--panel:#fdf6e8;--fg:#5f4b32;--muted:#7a6647;--line:#e0d0ac;--accent:#5f4b32;--on-accent:#fbf0d9;--mark:#f0d89a;color-scheme:light}
+:root[data-paper="putih"]{--bg:#ffffff;--panel:#ffffff;--fg:#111111;--muted:#5c5c5c;--line:#d6d6d6;--accent:#111111;--on-accent:#ffffff;--mark:#d9d9d9;color-scheme:light}
+:root[data-paper="hijau"]{--bg:#cfe6cc;--panel:#dcedd9;--fg:#1f2f1f;--muted:#45593f;--line:#a9c6a5;--accent:#1f2f1f;--on-accent:#dcedd9;--mark:#a8d29f;color-scheme:light}
+:root[data-paper]:not([data-paper="terang"]) #screen::after{display:none}
+:root[data-paper="gelap"]{--bg:#000000;--panel:#161616;--fg:#b9b9b5;--muted:#83837f;--line:#333333;--accent:#d0d0cb;--on-accent:#000;--mark:#44443f;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{background:var(--bg);color:var(--fg);font-family:var(--ui);font-size:15px;overflow:hidden}
@@ -82,7 +83,7 @@ mark{background:var(--mark);color:inherit;border-radius:2px}
 .empty{color:var(--muted);margin:6px 0}
 /* bingkai perangkat */
 body{display:flex;justify-content:center;align-items:center}
-#device{display:flex;flex-direction:column;width:min(100%,600px);height:100%;max-height:940px;padding:10px 10px 0;background:#2a2b2d;border-radius:26px;box-shadow:inset 0 0 0 1px #fff2,0 18px 40px #0004}
+#device{display:flex;flex-direction:column;width:min(100%,600px);height:100%;max-height:940px;padding:10px 10px 0;background:#161617;border-radius:26px;box-shadow:inset 0 0 0 1px #fff2,0 18px 40px #0004}
 #screen{flex:1;min-height:0;overflow:hidden;background:var(--bg);border-radius:3px;box-shadow:0 0 0 2px #0006}
 #brand{height:34px;flex:none;display:flex;align-items:center;justify-content:center;color:#8d8e91;font:600 12px var(--ui);letter-spacing:.28em}
 @media (min-width:640px){body{padding:20px}#device{padding:34px 34px 0;border-radius:34px}#brand{height:58px}}
@@ -106,6 +107,8 @@ h1{font-size:24px}.head p{display:none}
 #q{width:100%;margin-top:14px;padding:8px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
 #cats{margin-top:10px;font-size:13px}
 #screen{position:relative}
+#screen::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;opacity:.16;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+#flow img{filter:grayscale(1) contrast(1.05);mix-blend-mode:multiply}
 #warm,#dim{position:absolute;inset:0;pointer-events:none;z-index:4}
 #warm{background:#ff9a2e;mix-blend-mode:multiply;opacity:0}
 #dim{background:#000;opacity:0}
@@ -162,8 +165,8 @@ const SAMPLES=[
 ];
 
 /* ---------- penyimpanan ---------- */
-let state={set:{paper:'auto',font:'literata',fs:19,lh:1.65,col:640,al:'left',warm:20,bright:100,rest:'on',foot:0},books:{}};
-try{const s=JSON.parse(localStorage.getItem('lembar'));if(s){Object.assign(state.set,s.set);state.books=s.books||{}}}catch(e){}
+let state={set:{paper:'terang',font:'literata',fs:19,lh:1.65,col:640,al:'left',warm:0,eink:3,bright:100,rest:'on',foot:0},books:{}};
+try{const s=JSON.parse(localStorage.getItem('lembar'));if(s){if(s.set&&s.set.eink!==3)Object.assign(s.set,{warm:0,paper:'terang',eink:3});Object.assign(state.set,s.set);state.books=s.books||{}}}catch(e){}
 const save=()=>{try{localStorage.setItem('lembar',JSON.stringify(state))}catch(e){}};
 const rec=id=>state.books[id]||(state.books[id]={c:0,b:0,k:0,pct:0,marks:[],hl:[]});
 let dbp=new Promise(res=>{try{const r=indexedDB.open('lembar',1);r.onupgradeneeded=()=>r.result.createObjectStore('books',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
@@ -443,7 +446,7 @@ function toc(){
     +'<h3>Bookmarks</h3>'+(r.marks.length?r.marks.map((m,i)=>`<div class="item"><button class="go" data-m="${i}">${esc(book.chapters[m.c].title)}: ${esc(m.t)}…</button>${del('marks',i)}</div>`).join(''):'<p class="empty">Press Bookmark while reading to save a page.</p>')
     +'<h3>Highlights</h3>'+(hl.length?hl.map(h=>`<div class="item"><button class="go" data-h="${h.g}"><mark>${esc(h.t)}</mark></button>${del('hl',h.g)}</div>`).join(''):'<p class="empty">Select a sentence on the page, then press Highlight.</p>'));
 }
-const OPTS={paper:['Paper',[['auto','Auto'],['terang','Light'],['sepia','Sepia'],['gelap','Dark']]],
+const OPTS={paper:['Paper',[['terang','E-ink'],['putih','White'],['sepia','Sepia'],['hijau','Green'],['gelap','Black']]],
   font:['Font',[['literata','Literata'],['atkinson','Atkinson'],['sans','Figtree']]],
   fs:['Text size',[[16,'Small'],[19,'Medium'],[22,'Large'],[26,'Extra']]],
   lh:['Line spacing',[[1.45,'Tight'],[1.65,'Normal'],[1.9,'Loose']]],
@@ -453,7 +456,7 @@ const OPTS={paper:['Paper',[['auto','Auto'],['terang','Light'],['sepia','Sepia']
 const eye=()=>`<h3>Warm light (less blue)</h3><input type="range" id="warmth" data-k="warm" min="0" max="100" value="${state.set.warm}" aria-label="Warm light"><h3>Brightness</h3><input type="range" id="brightness" data-k="bright" min="40" max="100" value="${state.set.bright}" aria-label="Brightness">`;
 const settings=()=>sheet('Display',eye()+Object.entries(OPTS).map(([k,[n,o]])=>`<h3>${n}</h3><div class="seg">${o.map(([v,l])=>`<button data-set="${k}" data-v="${v}" aria-pressed="${state.set[k]==v}">${l}</button>`).join('')}</div>`).join(''));
 function applySet(){
-  const s=state.set,root=document.documentElement;
+  const s=state.set,root=document.documentElement;if(s.paper==='auto')s.paper='terang';
   if(s.paper==='auto')delete root.dataset.paper;else root.dataset.paper=s.paper;
   const f={literata:"'Literata',Georgia,serif",atkinson:"'Atkinson Hyperlegible',Verdana,sans-serif",sans:"'Figtree',system-ui,sans-serif"};
   flow.style.fontFamily=f[s.font];
